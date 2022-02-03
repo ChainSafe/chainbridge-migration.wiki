@@ -86,7 +86,7 @@ Transaction for pausing bridge contract on chain Rinkeby submitted with hash 0x2
 
 ## 2) Liquidity migration [WIP]
 
-**[WIP]** - Additional script is going to be added that will ease up this step
+**[WIP] - Additional script is going to be added that will ease up this step**
 
 **The steps described below need to be executed for each asset you want to migrate from v1 to v2 ChainBridge**. **Remember to first deploy v2 ChainBridge before doing these steps!**
 
