@@ -1,3 +1,4 @@
+# ChainBridge migration guide
 *This migration guide describes necessary steps that need to be executed to migrate from v1 to v2 of ChainBridge successfully. **This guide is only applicable if the bridge is being used for EVM-compatible chains.*** 
 
 # Bridge v2 deployment
