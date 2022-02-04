@@ -85,9 +85,7 @@ Transaction for pausing bridge contract on chain Rinkeby submitted with hash 0x2
 
 ***Note:*** *This script is just monitoring all pending proposals. If some proposal is stuck for some reason, the administrator needs to close it manually.*
 
-### 2) Liquidity migration [WIP]
-
-**[WIP] - Additional script is going to be added that will ease up this step**
+### 2) Liquidity migration
 
 **The steps described below need to be executed for each asset you want to migrate from v1 to v2 ChainBridge**. **Remember to first deploy v2 ChainBridge before doing these steps!**
 
@@ -111,6 +109,8 @@ Withdrawing is executed by invoking `[function adminWithdraw](https://github.com
 
 These funds need to be sent to the new handler on the v2 bridge. You can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and by doing so execute withdrawal and transfer in one transaction.
 
+The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*). 
+
 #### b.2) Migrate resource (ERC721)
 
 Same as with the ERC20 tokens, there are two distinct types of assets that can be bridged. 
@@ -126,6 +126,8 @@ The second type is tokens locked on the source chain when the deposit is being e
 Withdrawing is executed by invoking `[function adminWithdraw](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274)` on the v1 bridge contract. Same as with ERC20 tokens, you can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and execute withdrawal and transfer in one transaction.
 
 The difference between ERC721 tokens and ERC20 tokens is that it is impossible to withdraw all ERC721 tokens in one transaction, as we need to invoke the `adminWithdraw` function for each token locked by the *v1 handler*.
+
+The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*). 
 
 *Suggestion:*
 
