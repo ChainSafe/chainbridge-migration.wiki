@@ -109,7 +109,9 @@ Withdrawing is executed by invoking `[function adminWithdraw](https://github.com
 
 These funds need to be sent to the new handler on the v2 bridge. You can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and by doing so execute withdrawal and transfer in one transaction.
 
-The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*). 
+The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*).
+
+Below you can see an example of executing this script:
 
 ```bash
 Starting ChainBridge scripts: transfer-tokens
@@ -151,6 +153,8 @@ Withdrawing is executed by invoking `[function adminWithdraw](https://github.com
 The difference between ERC721 tokens and ERC20 tokens is that it is impossible to withdraw all ERC721 tokens in one transaction, as we need to invoke the `adminWithdraw` function for each token locked by the *v1 handler*.
 
 The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*).
+
+Below you can see an example of executing this script:
 
 ```bash
 Starting ChainBridge scripts: transfer-tokens
@@ -201,8 +205,8 @@ If all suggested steps were executed, now v1 of the bridge contract has been pau
 
 ## Scripts
 
-You can use a small pre-made script to ease up the first step of stopping the bridge, as described in the guide itself. [Here](https://github.com/ChainSafe/chainbridge-migration) you can find a repository with these scripts.
+You can use small pre-made scripts to ease up some steps of the migration, as described in the guide itself. [Here](https://github.com/ChainSafe/chainbridge-migration) you can find a repository with these scripts.
 
 After you provided a valid configuration (*see more details about this inside the README file*), running scripts is pretty straightforward:
 
-`make stop-bridge`
+`make stop-bridge` or `make transfer-tokens
