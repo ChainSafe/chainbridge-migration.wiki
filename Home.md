@@ -1,23 +1,23 @@
 # ChainBridge migration guide
 *This migration guide describes necessary steps that need to be executed to migrate from v1 to v2 of ChainBridge successfully. **This guide is only applicable if the bridge is being used for EVM-compatible chains.*** 
 
-# Bridge v2 deployment
+## Bridge v2 deployment
 
 **Before starting migration itself, you first need to deploy v2 of ChainBridge.** You can find a detailed guide on deployment [here](https://chainbridge-docs.chainsafe.io/docs/guides/deployment-guide). After successful deployment, you can begin the migration process.
 
-# Migration
+## Migration
 
 The steps defined below describe the migration process. To complete the entire migration process, **steps 2 and 3 need to be executed for each chain that is bridged by deployed v1  ChainBridge**. 
 
-## 1) Stopping bridge
+### 1) Stopping bridge
 
 Firstly we need to stop v1 of ChainBridge. This should be communicated to the bridge users in advance, as some downtime is necessary to execute a successful migration (*downtime duration mainly depends on the number of assets that are being migrated*). 
 
-### a) Disable new deposits
+#### a) Disable new deposits
 
 Creating new deposits should be disabled on the bridge frontend. This step will stop the influx of new deposit requests.
 
-### b) Resolve pending requests
+#### b) Resolve pending requests
 
 Now it is necessary to resolve all pending requests. If done manually, the administrator should monitor all pending proposals until the relayers have voted and executed them (or proposals have been canceled). If there is a problem with some proposal, the administrator should manually resolve this proposal.
 
@@ -85,25 +85,25 @@ Transaction for pausing bridge contract on chain Rinkeby submitted with hash 0x2
 
 ***Note:*** *This script is just monitoring all pending proposals. If some proposal is stuck for some reason, the administrator needs to close it manually.*
 
-## 2) Liquidity migration [WIP]
+### 2) Liquidity migration [WIP]
 
 **[WIP] - Additional script is going to be added that will ease up this step**
 
 **The steps described below need to be executed for each asset you want to migrate from v1 to v2 ChainBridge**. **Remember to first deploy v2 ChainBridge before doing these steps!**
 
-### a) Register resource
+#### a) Register resource
 
 Firstly you need to register a new resource on the v2 bridge. You can find instructions for this inside deployment guide [here](https://chainbridge-docs.chainsafe.io/docs/guides/deployment-guide#register-resource).
 
-### b.1) Migrate resource (ERC20)
+#### b.1) Migrate resource (ERC20)
 
 There are two distinct types of assets that can be bridged. 
 
-#### Mint/Burn tokens
+##### Mint/Burn tokens
 
 The first type is tokens burned on the source chain when the deposit is executed and then minted on the destination chain. All you need to do for these tokens is add new appropriate handlers as minters/burners on v2 of ChainBridge. You can find instructions for this inside deployment guide [here.](https://chainbridge-docs.chainsafe.io/docs/guides/deployment-guide#set-erc20-as-mintable-burnable-add-minter-mint-tokens)
 
-#### Locked tokens
+##### Locked tokens
 
 The second type is tokens locked on the source chain when the deposit is executed and then released (sent) on the destination chain. You need to withdraw all liquidity from the *v1 handler* for these tokens and send it to the *v2 handler*.
 
@@ -111,15 +111,15 @@ Withdrawing is executed by invoking `[function adminWithdraw](https://github.com
 
 These funds need to be sent to the new handler on the v2 bridge. You can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and by doing so execute withdrawal and transfer in one transaction.
 
-### b.2) Migrate resource (ERC721)
+#### b.2) Migrate resource (ERC721)
 
 Same as with the ERC20 tokens, there are two distinct types of assets that can be bridged. 
 
-#### Mint/Burn tokens
+##### Mint/Burn tokens
 
 Like ERC20 tokens, these tokens are being burned on the source chain when the deposit is being executed and then minted on the destination chain. All you need to do for these tokens is add new appropriate handlers as minters/burners on v2 of ChainBridge. You can find instructions for this inside deployment guide [here.](https://chainbridge-docs.chainsafe.io/docs/guides/deployment-guide#set-erc20-as-mintable-burnable-add-minter-mint-tokens)
 
-#### Locked tokens
+##### Locked tokens
 
 The second type is tokens locked on the source chain when the deposit is being executed and then released (sent) on the destination chain. You need to withdraw every token from *v1 handler* and send it to the *v2 handler*.
 
@@ -131,7 +131,7 @@ The difference between ERC721 tokens and ERC20 tokens is that it is impossible t
 
 *A large number of transactions that are needed to migrate all ERC721 tokens could be avoided by deploying a migration contract that would iterate over a set of ERC721 tokens (defined by `tokenID`) and call the `adminWithdraw` function for each token.*
 
-## 3) Clean up
+### 3) Clean up
 
 To fully finalize migration some cleanup should be done, below you can find some suggested steps that should be executed.
 
@@ -139,19 +139,19 @@ To fully finalize migration some cleanup should be done, below you can find some
 
 Clean up steps
 
-### a) Remove all relayers from the bridge contract
+#### a) Remove all relayers from the bridge contract
 
 As v1 bridge is not going to be used, it is strongly suggested to remove all relayers that are registered on the bridge contract. This can be done by invoking [function](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L189): `adminRemoveRelayer(address relayerAddress)` on Bridge contract. 
 
-### b) Renounce admin role on the bridge contract
+#### b) Renounce admin role on the bridge contract
 
 The final step should be renouncing admin rights on the bridge contract, as this would disable v1 bridge contract from being used in the future. This can be done by invoking [function](https://github.com/ChainSafe/chainbridge-solidity/blob/master/contracts/Bridge.sol#L166): `renounceAdmin(address newAdmin)` 
 
-# Summary
+## Summary
 
 If all suggested steps were executed, now v1 of the bridge contract has been paused, all relayers were removed from the contract, and admin rights have been renounced. **These steps are important to prevent the exploitation of the v1 bridge contract.**
 
-# Scripts
+## Scripts
 
 You can use a small pre-made script to ease up the first step of stopping the bridge, as described in the guide itself. [Here](https://github.com/ChainSafe/chainbridge-migration) you can find a repository with these scripts.
 
