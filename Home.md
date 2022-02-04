@@ -111,6 +111,29 @@ These funds need to be sent to the new handler on the v2 bridge. You can provide
 
 The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*). 
 
+```bash
+Starting ChainBridge scripts: transfer-tokens
+-----------------------------------------------------------
+Loading configuration from path: /home/mak/Documents/repos/chainsafe/chainbridge-migration/configuration.json
+Successfully loaded configuration!
+-----------------------------------------------------------
+Loading configuration from path: /home/mak/Documents/repos/chbridge-migration/chainbridge/config.json
+Successfully loaded v1BridgeConfig!
+-----------------------------------------------------------
+Executing token transfer on the chain Goerli ...
+[0] Transfer of ERC20 token 0xaFF4481D10270F50f203E0763e2597776068CBc5
+        Amount/TokenID: 100
+        To: 0xff9f4a4Fc82A803bD00052Ed5b90366c8cDa622b
+        Submitted with hash 0x50513e6581e7e72ca26c6d3a46e94872d2ffaf4b35f67c451690072a441d9f3c on the chain Goerli
+-----------------------------------------------------------
+Executing token transfer on the chain Rinkeby ...
+[0] Transfer of ERC20 token 0x53fb43bae4c13d6afad37fb37c3fc49f3af433f5
+        Amount/TokenID: 100
+        To: 0xaD639dcdaE2E56eeD45Ab7aEa061aA1274f90fC9
+        Submitted with hash 0x49f1a167d0362a0a3f8caa4052697bbd64fd41fbac0e39c4a4044db719b7c26c on the chain Rinkeby
+-----------------------------------------------------------
+```
+
 #### b.2) Migrate resource (ERC721)
 
 Same as with the ERC20 tokens, there are two distinct types of assets that can be bridged. 
@@ -127,7 +150,30 @@ Withdrawing is executed by invoking `[function adminWithdraw](https://github.com
 
 The difference between ERC721 tokens and ERC20 tokens is that it is impossible to withdraw all ERC721 tokens in one transaction, as we need to invoke the `adminWithdraw` function for each token locked by the *v1 handler*.
 
-The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*). 
+The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*).
+
+```bash
+Starting ChainBridge scripts: transfer-tokens
+-----------------------------------------------------------
+Loading configuration from path: /home/mak/Documents/repos/chainsafe/chainbridge-migration/configuration.json
+Successfully loaded configuration!
+-----------------------------------------------------------
+Loading configuration from path: /home/mak/Documents/repos/chbridge-migration/chainbridge/config.json
+Successfully loaded v1BridgeConfig!
+-----------------------------------------------------------
+Executing token transfer on the chain Goerli ...
+[0] Transfer of ERC721 token 0xaFF4481D10270F50f203E0763e2597776068CBc5
+        Amount/TokenID: 2
+        To: 0xff9f4a4Fc82A803bD00052Ed5b90366c8cDa622b
+        Submitted with hash 0x50513e6581e7e72ca26c6d3a46e94872d2ffaf4b35f67c451690072a441d9f3c on the chain Goerli
+[1] Transfer of ERC721 token 0xaFF4481D10270F50f203E0763e2597776068CBc5
+        Amount/TokenID: 7
+        To: 0xff9f4a4Fc82A803bD00052Ed5b90366c8cDa622b
+        Submitted with hash 0x49f1a167d0362a0a3f8caa4052697bbd64fd41fbac0e39c4a4044db719b7c26c on the chain Goerli
+-----------------------------------------------------------
+No token transfers defined for chain Rinkeby
+-----------------------------------------------------------
+```
 
 *Suggestion:*
 
