@@ -105,7 +105,7 @@ The first type is tokens burned on the source chain when the deposit is executed
 
 The second type is tokens locked on the source chain when the deposit is executed and then released (sent) on the destination chain. You need to withdraw all liquidity from the *v1 handler* for these tokens and send it to the *v2 handler*.
 
-Withdrawing is executed by invoking `[function adminWithdraw](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274)` on the v1 bridge contract. Before invoking this function, you should check the current balance of a handler so you can withdraw everything from the handler.
+Withdrawing is executed by invoking [`function adminWithdraw`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274) on the v1 bridge contract. Before invoking this function, you should check the current balance of a handler so you can withdraw everything from the handler.
 
 These funds need to be sent to the new handler on the v2 bridge. You can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and by doing so execute withdrawal and transfer in one transaction.
 
@@ -148,7 +148,7 @@ Like ERC20 tokens, these tokens are being burned on the source chain when the de
 
 The second type is tokens locked on the source chain when the deposit is being executed and then released (sent) on the destination chain. You need to withdraw every token from *v1 handler* and send it to the *v2 handler*.
 
-Withdrawing is executed by invoking `[function adminWithdraw](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274)` on the v1 bridge contract. Same as with ERC20 tokens, you can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and execute withdrawal and transfer in one transaction.
+Withdrawing is executed by invoking [`function adminWithdraw`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274) on the v1 bridge contract. Same as with ERC20 tokens, you can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and execute withdrawal and transfer in one transaction.
 
 The difference between ERC721 tokens and ERC20 tokens is that it is impossible to withdraw all ERC721 tokens in one transaction, as we need to invoke the `adminWithdraw` function for each token locked by the *v1 handler*.
 
