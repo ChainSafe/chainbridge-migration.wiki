@@ -209,4 +209,4 @@ You can use small pre-made scripts to ease up some steps of the migration, as de
 
 After you provided a valid configuration (*see more details about this inside the README file*), running scripts is pretty straightforward:
 
-`make stop-bridge` or `make transfer-tokens
+`make stop-bridge` or `make transfer-tokens`
