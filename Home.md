@@ -25,13 +25,13 @@ Deposit monitoring can be achieved by parsing proposal events (`ProposalEvent`) 
 
 The administrator can use a pre-made script to ease up this process. After creating the script configuration, you can run it with `make stop-bridge` (*find more details on how to run the script in **Scripts** paragraph*). 
 
-This script parses `ProposalEvent` from the bridge contract and checks if there are any pending proposals (*meaning the latest proposal status is set to `Active` or `Passed`*). It can check for pending proposals on multiple chains, depending on the configuration. If there are some pending proposals, their details are displayed. It reruns this check every 60 seconds and refreshes the information on pending proposals. If configuration property `autoPauseBridge` is set to `true`, and all proposals have been resolved, the script will also call bridge contract function `[adminPauseTransfers](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L147)` for each chain (effectively stopping v1 of ChainBridge). 
+This script parses `ProposalEvent` from the bridge contract and checks if there are any pending proposals (*meaning the latest proposal status is set to `Active` or `Passed`*). It can check for pending proposals on multiple chains, depending on the configuration. If there are some pending proposals, their details are displayed. It reruns this check every 60 seconds and refreshes the information on pending proposals. If configuration property `autoPauseBridge` is set to `true`, and all proposals have been resolved, the script will also call bridge contract function [`adminPauseTransfers`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L147) for each chain (effectively stopping v1 of ChainBridge). 
 
 Below you can see an example of executing this script:
 
 ```bash
 make stop-bridge
-go run ./main.go stop-bridge
+go run main.go stop-bridge
 
 Starting ChainBridge scripts: stop-bridge
 -----------------------------------------------------------
