@@ -83,7 +83,7 @@ Transaction for pausing bridge contract on chain Goerli submitted with hash 0xdd
 Transaction for pausing bridge contract on chain Rinkeby submitted with hash 0x2a29a63b37ff7d0baf63a268fde7acd94bd127a8beed8d643f91868aa5c698d8
 ```
 
-***Note:*** *This script is just monitoring all pending proposals. If some proposal is stuck for some reason, the administrator needs to close it manually.*
+***Note:*** *This script is just monitoring all pending proposals. If some proposal is stuck for some reason, the administrator needs to resolve it manually.*
 
 ### 2) Liquidity migration
 
@@ -105,21 +105,24 @@ The first type is tokens burned on the source chain when the deposit is executed
 
 The second type is tokens locked on the source chain when the deposit is executed and then released (sent) on the destination chain. You need to withdraw all liquidity from the *v1 handler* for these tokens and send it to the *v2 handler*.
 
-Withdrawing is executed by invoking [`function adminWithdraw`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274) on the v1 bridge contract. Before invoking this function, you should check the current balance of a handler so you can withdraw everything from the handler.
+Withdrawing is executed by invoking [`function adminWithdraw`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274) on the v1 bridge contract. Before invoking this function, you should check the current balance of a handler so that you will know the full amount to withdraw everything from the handler.
 
 These funds need to be sent to the new handler on the v2 bridge. You can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and by doing so execute withdrawal and transfer in one transaction.
 
-The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*).
+The administrator can use a pre-made script to facilitate this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in the [**Scripts**](https://github.com/ChainSafe/chainbridge-migration/wiki#scripts) section*).
 
-Below you can see an example of executing this script:
+Below is an example of executing this script:
 
 ```bash
+make transfer-tokens
+go run main.go transfer-tokens
+
 Starting ChainBridge scripts: transfer-tokens
 -----------------------------------------------------------
-Loading configuration from path: /home/mak/Documents/repos/chainsafe/chainbridge-migration/configuration.json
+Loading configuration from path: /../../../chainsafe/chainbridge-migration/configuration.json
 Successfully loaded configuration!
 -----------------------------------------------------------
-Loading configuration from path: /home/mak/Documents/repos/chbridge-migration/chainbridge/config.json
+Loading configuration from path: /../../../chbridge-migration/chainbridge/config.json
 Successfully loaded v1BridgeConfig!
 -----------------------------------------------------------
 Executing token transfer on the chain Goerli ...
@@ -142,27 +145,30 @@ Same as with the ERC20 tokens, there are two distinct types of assets that can b
 
 ##### Mint/Burn tokens
 
-Like ERC20 tokens, these tokens are being burned on the source chain when the deposit is being executed and then minted on the destination chain. All you need to do for these tokens is add new appropriate handlers as minters/burners on v2 of ChainBridge. You can find instructions for this inside deployment guide [here.](https://chainbridge-docs.chainsafe.io/docs/guides/deployment-guide#set-erc20-as-mintable-burnable-add-minter-mint-tokens)
+Like ERC20 tokens, ERC721 tokens are also burned on the source chain when the deposit is being executed and then minted on the destination chain. All you need to do for these tokens is add new appropriate handlers as minters/burners on v2 of ChainBridge. You can find instructions for this inside deployment guide [here.](https://chainbridge-docs.chainsafe.io/docs/guides/deployment-guide#set-erc20-as-mintable-burnable-add-minter-mint-tokens)
 
 ##### Locked tokens
 
 The second type is tokens locked on the source chain when the deposit is being executed and then released (sent) on the destination chain. You need to withdraw every token from *v1 handler* and send it to the *v2 handler*.
 
-Withdrawing is executed by invoking [`function adminWithdraw`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274) on the v1 bridge contract. Same as with ERC20 tokens, you can provide *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and execute withdrawal and transfer in one transaction.
+Withdrawing is executed by invoking [`function adminWithdraw`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L274) on the v1 bridge contract. Just as is done with ERC20 tokens, the same is also done with ERC721s whereby you can provide the *v2 handler address* as argument `recipient` when executing `function adminWithdraw` and execute withdrawal and transfer in one transaction.
 
-The difference between ERC721 tokens and ERC20 tokens is that it is impossible to withdraw all ERC721 tokens in one transaction, as we need to invoke the `adminWithdraw` function for each token locked by the *v1 handler*.
+The difference with bridging ERC721 tokens versus ERC20 tokens is that it is impossible to withdraw all ERC721 tokens in one transaction, as we need to invoke the `adminWithdraw` function for each token locked by the *v1 handler*.
 
-The administrator can use a pre-made script to ease up this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in **Scripts** paragraph*).
+The administrator can use a pre-made script to facilitate this process of migrating locked tokens. After creating the script configuration (defining details for all tokens being transferred), you can run it with `make transfer-tokens` (*find more details on how to define the configuration and run the script in [**Scripts**](https://github.com/ChainSafe/chainbridge-migration/wiki#scripts) section*).
 
 Below you can see an example of executing this script:
 
 ```bash
+make transfer-tokens
+go run main.go transfer-tokens
+
 Starting ChainBridge scripts: transfer-tokens
 -----------------------------------------------------------
-Loading configuration from path: /home/mak/Documents/repos/chainsafe/chainbridge-migration/configuration.json
+Loading configuration from path: /../../../chainsafe/chainbridge-migration/configuration.json
 Successfully loaded configuration!
 -----------------------------------------------------------
-Loading configuration from path: /home/mak/Documents/repos/chbridge-migration/chainbridge/config.json
+Loading configuration from path: /../../../chbridge-migration/chainbridge/config.json
 Successfully loaded v1BridgeConfig!
 -----------------------------------------------------------
 Executing token transfer on the chain Goerli ...
@@ -193,7 +199,7 @@ Clean up steps
 
 #### a) Remove all relayers from the bridge contract
 
-As v1 bridge is not going to be used, it is strongly suggested to remove all relayers that are registered on the bridge contract. This can be done by invoking [function](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L189): `adminRemoveRelayer(address relayerAddress)` on Bridge contract. 
+As the v1 bridge will no longer be used, it is strongly suggested to remove all relayers that are registered on the bridge contract. This can be done by invoking [`function adminRemoveRelayer(address relayerAddress)`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L189) on the Bridge contract. 
 
 #### b) Revoke all mint roles from old handlers
 
@@ -201,17 +207,17 @@ You can accomplish this by invoking `revokeRole(bytes32 role, address account)` 
 
 #### c) Renounce admin role on the bridge contract
 
-The final step should be renouncing admin rights on the bridge contract, as this would disable v1 bridge contract from being used in the future. This can be done by invoking [function](https://github.com/ChainSafe/chainbridge-solidity/blob/master/contracts/Bridge.sol#L166): `renounceAdmin(address newAdmin)` 
+The final step should be renouncing admin rights on the bridge contract, as this would disable the v1 bridge contract from being used in the future. This can be done by invoking [`function renounceAdmin(address newAdmin)`](https://github.com/ChainSafe/chainbridge-solidity/blob/master/contracts/Bridge.sol#L166) 
 
 
 ## Summary
 
-If all suggested steps were executed, now v1 of the bridge contract has been paused, all relayers were removed from the contract, and admin rights have been renounced. **These steps are important to prevent the exploitation of the v1 bridge contract.**
+If all suggested steps were executed correctly, the v1 bridge contract should now be paused, all relayers should be removed from the contract, and admin rights have also been renounced. **These steps are important to prevent the exploitation of the v1 bridge contract.**
 
 ## Scripts
 
-You can use small pre-made scripts to ease up some steps of the migration, as described in the guide itself. [Here](https://github.com/ChainSafe/chainbridge-migration) you can find a repository with these scripts.
+You can use small pre-made scripts to facilitate some steps of the migration, as described in the guide itself. [Here](https://github.com/ChainSafe/chainbridge-migration) you can find a repository with these scripts.
 
-After you provided a valid configuration (*see more details about this inside the README file*), running scripts is pretty straightforward:
+After you have provided a valid configuration (*see more details about this inside the README file*), running scripts is pretty straightforward:
 
 `make stop-bridge` or `make transfer-tokens`
