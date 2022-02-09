@@ -23,7 +23,7 @@ Now it is necessary to resolve all pending requests. If done manually, the admin
 
 Deposit monitoring can be achieved by parsing proposal events (`ProposalEvent`) and checking for each proposal if it has been executed (*meaning proposal status is set to `Executed` or `Cancelled`*). 
 
-The administrator can use a pre-made script to ease up this process. After creating the script configuration, you can run it with `make stop-bridge` (*find more details on how to run the script in **Scripts** paragraph*). 
+The administrator can use a pre-made script to ease up this process. After creating the script configuration, you can run it with `make stop-bridge` (*find more details on how to run the script in [**Scripts**](https://github.com/ChainSafe/chainbridge-migration/wiki#scripts) paragraph*).
 
 This script parses `ProposalEvent` from the bridge contract and checks if there are any pending proposals (*meaning the latest proposal status is set to `Active` or `Passed`*). It can check for pending proposals on multiple chains, depending on the configuration. If there are some pending proposals, their details are displayed. It reruns this check every 60 seconds and refreshes the information on pending proposals. If configuration property `autoPauseBridge` is set to `true`, and all proposals have been resolved, the script will also call bridge contract function [`adminPauseTransfers`](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L147) for each chain (effectively stopping v1 of ChainBridge). 
 
