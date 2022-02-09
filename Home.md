@@ -195,9 +195,14 @@ Clean up steps
 
 As v1 bridge is not going to be used, it is strongly suggested to remove all relayers that are registered on the bridge contract. This can be done by invoking [function](https://github.com/ChainSafe/chainbridge-solidity/blob/release/v1.0.0/contracts/Bridge.sol#L189): `adminRemoveRelayer(address relayerAddress)` on Bridge contract. 
 
-#### b) Renounce admin role on the bridge contract
+#### b) Revoke all mint roles from old handlers
+
+You can accomplish this by invoking `revokeRole(bytes32 role, address account)` for each handler on token contracts. So, for example, if you have an ERC20 mint/burn token that is being bridged, you should invoke `revokeRole` with the _handler address for this token_ and bytes representing _MINTER_ROLE_ defined as `keccak256("MINTER_ROLE")`.
+
+#### c) Renounce admin role on the bridge contract
 
 The final step should be renouncing admin rights on the bridge contract, as this would disable v1 bridge contract from being used in the future. This can be done by invoking [function](https://github.com/ChainSafe/chainbridge-solidity/blob/master/contracts/Bridge.sol#L166): `renounceAdmin(address newAdmin)` 
+
 
 ## Summary
 
